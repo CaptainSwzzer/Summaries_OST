@@ -1,15 +1,44 @@
-#set text(font: "Ubuntu Sans", size: 8pt)
-#set page(margin: 2cm)
+#set text(font: "Ubuntu Sans", size: 8pt, lang: "de")
+#set page(margin: 2cm, numbering: "1")
 #import "@preview/mannot:0.4.0": *
 #import "@preview/lilaq:0.6.0" as lq
  
-// Dokumentinfos
-#block(
-  fill: rgb("#4180aa"),
+#let blue = rgb("#4180aa")
+ 
+#set heading(numbering: "1.1")
+#let heading-bar(it, size) = block(
+  fill: blue,
   inset: 4pt,
-  width: 100%
-)[  #text(fill: white, size: 12pt)[*Dokumentinfos*]
-]
+  width: 100%,
+  text(fill: white, size: size, weight: "bold")[
+    #if it.numbering != none [#counter(heading).display(it.numbering) #h(0.6em)]
+    #it.body
+  ],
+)
+#show heading.where(level: 1): it => heading-bar(it, 12pt)
+#show heading.where(level: 2): it => heading-bar(it, 10pt)
+#show heading.where(level: 3): it => heading-bar(it, 9pt)
+ 
+#heading(numbering: none, outlined: false)[Inhaltsverzeichnis]
+#block(
+  width: 100%,
+  fill: white,
+  stroke: 0.5pt + blue,
+  inset: (x: 12pt, y: 10pt),
+  {
+    set text(size: 10pt)
+    set outline.entry(fill: box(width: 1fr, repeat(gap: 3pt)[.]))
+    show outline.entry.where(level: 1): it => {
+      v(0.9em, weak: true)
+      text(weight: "bold", fill: blue, it)
+    }
+    show outline.entry.where(level: 2): it => text(fill: luma(60), it)
+    show outline.entry.where(level: 3): it => text(fill: luma(100), it)
+    outline(title: none, indent: 1.5em)
+  },
+)
+ 
+#heading(numbering: none, outlined: false)[Dokumentinfos]
 #box(
     width: 20%,
     fill: rgb("#6bae5b91"),
@@ -29,14 +58,10 @@
 [*Beweise*]
  
 )
- 
-// Aussagenlogik
-#block(
-  fill: rgb("#4180aa"),
-  inset: 4pt,
-  width: 100%
-)[  #text(fill: white, size: 12pt)[1. *Aussagenlogik*]
-]
+#linebreak()#v(1em)
+*Credits to Georgiy Shevoroshkin (https://github.com/omega-800) für Graphen / Diagramme / Veranschaulichungen.*
+ #pagebreak()
+= Aussagenlogik
  
 #box(
   width: 100%,
@@ -56,13 +81,7 @@
   }
 )
  
-// Symbole
-#block(
-  fill: rgb("#4180aa"),
-  inset: 4pt,
-  width: 100%
-)[  #text(fill: white, size: 12pt)[1.1 *Symbole*]
-]
+== Symbole
  
 #box(
   width: 100%,
@@ -90,12 +109,7 @@
   }
 )
  
-// Wahrheitstabelle
-#block(
-  fill: rgb("#4180aa"),
-  inset: 4pt,
-  width: 100%
-)[  #text(fill: white, size: 12pt)[1.2 *Wahrheitstabelle*]]
+== Wahrheitstabelle
  
 #box(
   width: 100%,
@@ -113,7 +127,6 @@
       // Einleitung
       grid.cell(colspan: 2)[Mit der Wahrheitstabelle kann sehr einfach der Wahrheitswert einer bestimmten Formel bestimmt werden. Weiter kann man mithilfe dieser eine Formel in eine Normalform bringen.],
  
-      // Konzept
       {
         [*Konzept*]
         grid(
@@ -134,7 +147,6 @@
         )
       },
  
-      // Konjunktion
       {
         [*mit Konjunktion:*]
         grid(
@@ -155,7 +167,6 @@
         )
       },
  
-      // Disjunktion
       {
         [*mit Disjunktion:*]
         grid(
@@ -176,7 +187,6 @@
         )
       },
  
-      // Implikation
       {
         [*mit Implikation:*]
         grid(
@@ -200,7 +210,6 @@
   }
 )
  
-// Anmerkung Implikation
 #box(
   width: 100%,
   fill: rgb("#94cef6d2"),
@@ -221,13 +230,7 @@
 )
 #pagebreak()
  
-// Rechenregeln
-#block(
-  fill: rgb("#4180aa"),
-  inset: 4pt,
-  width: 100%
-)[  #text(fill: white, size: 12pt)[1.3 *Rechenregeln und Bindungsstärken*]
-]
+== Rechenregeln und Bindungsstärken
 #box(
   width: 100%,
   fill: rgb("#6bae5b91"),
@@ -240,7 +243,6 @@
       stroke: 0.5pt + rgb("#000000"),
       inset: 5pt,
  
-      // Rechenregeln
       table(
         columns: (auto, auto, auto, auto, auto),
         stroke: none,
@@ -261,14 +263,7 @@
   }
 )
  
-// De Morgan
-#block(
-  fill: rgb("#4180aa"),
-  inset: 4pt,
-  width: 100%,
- 
-text(fill: white, size: 12pt)[*Der Satz von De Morgan*]
-)
+=== Der Satz von De Morgan
  
 #show math.equation.where(block: true): set align(left)
  
@@ -284,7 +279,6 @@ text(fill: white, size: 12pt)[*Der Satz von De Morgan*]
       stroke: 0.5pt + rgb("#000000"),
       inset: 5pt,
  
-      // Satz von De Morgan
       {
         [*De Morgan*]
         linebreak()
@@ -298,7 +292,6 @@ text(fill: white, size: 12pt)[*Der Satz von De Morgan*]
         )
       },
  
-      // Bindungsstärken
       {
         [*Bindungsstärken*]
         linebreak()
@@ -329,7 +322,6 @@ text(fill: white, size: 12pt)[*Der Satz von De Morgan*]
       stroke: 0.5pt + rgb("#000000"),
       inset: 5pt,
  
-      // Beweis Regel a)
       {
         [*Beweis Regel a) durch Wahrheitstabelle:*]
         grid(
@@ -352,16 +344,11 @@ text(fill: white, size: 12pt)[*Der Satz von De Morgan*]
     )
   }
 )
+#pagebreak()
  
 #let yellowcell = table.cell.with(fill: rgb("#decf4a"))
  
-// Normalformen
-#block(
-  fill: rgb("#4180aa"),
-  inset: 4pt,
-  width: 100%
-)[  #text(fill: white, size: 12pt)[1.4 *Normalformen*]
-]
+== Normalformen
  
 TODO: Implikation durch Negation
  
@@ -380,7 +367,6 @@ TODO: Implikation durch Negation
       // Einleitung
       [Die Normalformen sind standardisierte Formeln für aussagenlogische Formeln. Sie können über mehrere Wege erreicht werden.],
  
-      // Negationsnormalform
       {
         [*Negationsnormalform*]
         linebreak()
@@ -398,7 +384,6 @@ TODO: Implikation durch Negation
         [$not(A and B) or not C arrow.l.r.double (not A or not B) or not C$]
       },
  
-      // Disjunktive Normalform
       {
         [*Disjunktive Normalform*]
         linebreak()
@@ -407,7 +392,6 @@ TODO: Implikation durch Negation
         [$(A_(1 1) and A_(1 2) and A_(1 3)) markhl(or) (A_(2 1) and A_(2 2) and A_(2 3)) markhl(or) ... markhl(or) (A_(k 1) and A_(k 2) and A_(k 3))$]
       },
  
-      // Konjunktive Normalform
       {
         [*Konjunktive Normalform*]
         linebreak()
@@ -494,7 +478,6 @@ TODO: Implikation durch Negation
         [*Mit den De Morgan'schen Gesetzen wurde in die konj. Normalform umgewandelt.* Trick: den Umstand $not not A arrow.l.r.double A$ ausnutzen. So weit als möglich vereinfachen.]
       },
  
-      // Vereinfachen
       {
         [*Beispiel vereinfachen:*]
         grid(
@@ -518,12 +501,7 @@ TODO: Implikation durch Negation
 )
 #pagebreak()
  
-// Karnaugh-Veitch-Diagramm
-#block(
-  fill: rgb("#4180aa"),
-  inset: 4pt,
-  width: 100%
-)[  #text(fill: white, size: 12pt)[1.5 *Karnaugh-Veitch-Diagramm*]]
+== Karnaugh-Veitch-Diagramm
  
 #box(
   width: 100%,
@@ -576,7 +554,6 @@ TODO: Implikation durch Negation
       stroke: 0.5pt + rgb("#000000"),
       inset: 5pt,
  
-      // Wahrheitstabelle
       {
         [*Wahrheitstabelle:*]
         grid(
@@ -601,7 +578,6 @@ TODO: Implikation durch Negation
         [Trick: Den Wahrheitswert von geringerer Anzahl (im Beispiel *w*) ausfüllen, dann auffüllen mit dem Rest.]
       },
  
-      // Diagramm
       {
         [*Karnaugh-Veitch-Diagramm:*]
         grid(
@@ -619,7 +595,6 @@ TODO: Implikation durch Negation
         )
       },
  
-      // Blöcke ablesen
       grid.cell(colspan: 2, {
         [*Blöcke ablesen:*]
         linebreak()
@@ -632,14 +607,7 @@ TODO: Implikation durch Negation
     )
   }
 )
- 
-// Quantoren und Notationen
-#block(
-  fill: rgb("#4180aa"),
-  inset: 4pt,
-  width: 100%
-)[  #text(fill: white, size: 12pt)[1.6 *Quantoren und Notationen*]
-]
+== Quantoren und Notationen
 TODO: Prädikatenlogik
  
 #box(
@@ -654,7 +622,6 @@ TODO: Prädikatenlogik
       stroke: 0.5pt + rgb("#000000"),
       inset: 5pt,
  
-      // Fragestellungen
       grid.cell(colspan: 2, {
         [*Fragestellungen:*]
         linebreak()
@@ -663,7 +630,6 @@ TODO: Prädikatenlogik
         [b) Gilt $A(m)$ für mindestens ein zugelassenes m?]
       }),
  
-      // Einführung von Quantoren
       {
         [*Einführung von Quantoren:*]
         grid(
@@ -679,7 +645,6 @@ TODO: Prädikatenlogik
         )
       },
  
-      // Negiert
       {
         [*Negiert:*]
         grid(
@@ -698,7 +663,6 @@ TODO: Prädikatenlogik
         )
       },
  
-      // Summenzeichen
       {
         [*Summen:*]
         grid(
@@ -712,7 +676,6 @@ TODO: Prädikatenlogik
         )
       },
  
-      // Produktzeichen
       {
         [*Produkte:*]
         grid(
@@ -731,20 +694,15 @@ TODO: Prädikatenlogik
  
 #pagebreak()
  
-// Beweistechniken
-#block(
-  fill: rgb("#4180aa"),
-  inset: 4pt,
-  width: 100%
-)[  #text(fill: white, size: 12pt)[1.7 *Beweistechniken*]
-]
+== Beweistechniken
+ 
+=== Die vollständige Induktion
  
 #box(
   width: 100%,
   fill: rgb("#6bae5b91"),
   inset: 4pt,
   {
-    text[*1.7.1 Die vollständige Induktion*]
     grid(
       columns: (1fr, 1fr),
       gutter: 6pt,
@@ -752,7 +710,6 @@ TODO: Prädikatenlogik
       stroke: 0.5pt + rgb("#000000"),
       inset: 5pt,
  
-      // Ziel und Abtrennungsregel
       {
         [Ziel: Zu zeigen, dass $A(n)$ für $forall n in NN$ gilt.]
         linebreak()
@@ -805,7 +762,6 @@ TODO: Prädikatenlogik
         [$S(n) = display(sum_(k=1)^n) k = 1/2 n dot (n+1), forall n in NN, n gt.eq 1$]
       }),
  
-      // Verankerung
       {
         [*1. Verankerung: n = 1*]
         grid(
@@ -850,7 +806,6 @@ TODO: Prädikatenlogik
         )
       },
  
-      // Beweis von b)
       grid.cell(colspan: 2, {
         [*c) Beweis von b) unter der Annahme, dass a) stimmt:*]
         grid(
@@ -871,7 +826,6 @@ TODO: Prädikatenlogik
         )
       }),
  
-      // Es bleibt zu zeigen
       grid.cell(colspan: 2, {
         [*Es bleibt nun zu zeigen, dass:*]
         let b = rgb("#000000")
@@ -896,21 +850,9 @@ TODO: Prädikatenlogik
  
 #pagebreak()
  
-// Modulo-Rechnen
-#block(
-  fill: rgb("#4180aa"),
-  inset: 4pt,
-  width: 100%
-)[  #text(fill: white, size: 12pt)[2. *Modulo-Rechnen*]
-]
+= Modulo-Rechnen
  
-// Teiler-Relation
-#block(
-  fill: rgb("#4180aa"),
-  inset: 4pt,
-  width: 100%
-)[  #text(fill: white, size: 12pt)[2.1 *Teiler-Relation*]
-]
+== Teiler-Relation
  
 #box(
   width: 100%,
@@ -924,7 +866,6 @@ TODO: Prädikatenlogik
       stroke: 0.5pt + rgb("#000000"),
       inset: 5pt,
  
-      // Definition Teiler
       grid.cell(colspan: 2, {
         [*Definition:* Für $a, b in ZZ, b eq.not 0$ sagen wir *b teilt a* und schreiben $b | a$, wenn]
         linebreak()
@@ -935,7 +876,6 @@ TODO: Prädikatenlogik
         [#h(2em) $T = {(b, a) in ZZ times ZZ | b eq.not 0 and b | a} subset ZZ times ZZ$ #h(1em) heisst *Teiler-Relation*.]
       }),
  
-      // Eigenschaften
       grid.cell(colspan: 2, {
         [*Eigenschaften:*]
         grid(
@@ -954,14 +894,12 @@ TODO: Prädikatenlogik
         [*Anmerkung:* Die Teiler-Relation T ist eine *Ordnungsrelation* auf $NN times NN$ (reflexiv, transitiv, antisymmetrisch).]
       }),
  
-      // Primfaktorzerlegung
       {
         [*Satz: Primfaktorzerlegung*]
         linebreak()
         [Jede natürliche Zahl $n in NN without {0, 1}$ lässt sich als Produkt von Primzahlen schreiben, als Produkt seiner *Primteiler*.]
       },
  
-      // ggT und kgV
       {
         [*Definition 31: ggT und kgV*]
         linebreak()
@@ -978,14 +916,12 @@ TODO: Prädikatenlogik
         )
       },
  
-      // Satz kgV
       {
         [*Satz:* Für zwei natürliche Zahlen $a, b in NN, a eq.not 0, b eq.not 0$ gilt:]
         linebreak()
         [#h(2em) $op("kgV")(a,b) = (a dot b)/(op("ggT")(a,b))$]
       },
  
-      // Teilerfremd
       {
         [*Definition:* Zwei natürliche Zahlen $a, b in NN$ heissen *teilerfremd*, wenn $op("ggT")(a,b) = 1$.]
         linebreak()
@@ -1028,7 +964,6 @@ TODO: Prädikatenlogik
         )
       },
  
-      // Beispiele ggT und kgV
       {
         [*Primfaktorzerlegung, ggT und kgV:*]
         grid(
@@ -1051,13 +986,8 @@ TODO: Prädikatenlogik
   }
 )
  
-// Division mit Rest und Modulo-Relation
-#block(
-  fill: rgb("#4180aa"),
-  inset: 4pt,
-  width: 100%
-)[  #text(fill: white, size: 12pt)[2.2 / 2.3 *Division mit Rest und Modulo-Relation*]
-]
+== Division mit Rest und Modulo-Relation
+#counter(heading).step(level: 2)
  
 #box(
   width: 100%,
@@ -1071,7 +1001,6 @@ TODO: Prädikatenlogik
       stroke: 0.5pt + rgb("#000000"),
       inset: 5pt,
  
-      // Division mit Rest
       {
         [*Satz 13: Division mit Rest*]
         linebreak()
@@ -1082,7 +1011,6 @@ TODO: Prädikatenlogik
         [q nennt man *Quotient*, r nennt man *Rest*.]
       },
  
-      // Kongruent modulo q
       {
         [*Definition: kongruent modulo q*]
         linebreak()
@@ -1091,7 +1019,6 @@ TODO: Prädikatenlogik
         [#h(2em) $a_1 equiv a_2 mod q$]
       },
  
-      // Modulo-Operator
       {
         [*Hinweis: Modulo-Operator*]
         linebreak()
@@ -1106,7 +1033,6 @@ TODO: Prädikatenlogik
         )
       },
  
-      // Modulo-Relation
       {
         [*Definition: Modulo-Relation*]
         grid(
@@ -1120,7 +1046,6 @@ TODO: Prädikatenlogik
         [heisst *Modulo-Relation*.]
       },
  
-      // Äquivalenzrelation
       grid.cell(colspan: 2, {
         [*Satz:* "Kongruent mod q" bzw. die Modulo-Relation ist eine *Äquivalenzrelation* auf $ZZ times ZZ$. Denn:]
         grid(
@@ -1151,7 +1076,6 @@ TODO: Prädikatenlogik
       stroke: 0.5pt + rgb("#000000"),
       inset: 5pt,
  
-      // Beispiele Division mit Rest
       {
         [*Division mit Rest:*]
         grid(
@@ -1166,7 +1090,6 @@ TODO: Prädikatenlogik
         )
       },
  
-      // Beispiele Kongruenz
       {
         [*Kongruenz:*]
         linebreak()
@@ -1178,7 +1101,6 @@ TODO: Prädikatenlogik
         [Transitiv: $5 equiv 2 mod 3 and 2 equiv 8 mod 3 arrow.r.double 5 equiv 8 mod 3$]
       },
  
-      // Beispiele Modulo-Relation
       grid.cell(colspan: 2, {
         [*Modulo-Relation:*]
         grid(
@@ -1198,13 +1120,7 @@ TODO: Prädikatenlogik
  
 #pagebreak()
  
-// Restklassen und Rechnen in Z_q
-#block(
-  fill: rgb("#4180aa"),
-  inset: 4pt,
-  width: 100%
-)[  #text(fill: white, size: 12pt)[2.4 *Restklassen und Rechnen in $ZZ_q$*]
-]
+== Restklassen und Rechnen in $ZZ_q$
  
 #box(
   width: 100%,
@@ -1218,7 +1134,6 @@ TODO: Prädikatenlogik
       stroke: 0.5pt + rgb("#000000"),
       inset: 5pt,
  
-      // Restklassen
       {
         [*Definition: Restklassen*]
         linebreak()
@@ -1229,7 +1144,6 @@ TODO: Prädikatenlogik
         [mit $q eq.not 0$ (für uns $q in NN, q > 0$).]
       },
  
-      // Notation Z_q
       {
         [*Notation:*]
         grid(
@@ -1243,7 +1157,6 @@ TODO: Prädikatenlogik
         [Ziel: Wir zeigen, dass sich in $ZZ_q$ ähnlich rechnen lässt wie in $ZZ$.]
       },
  
-      // Rechenregeln
       {
         [*Satz 22: Rechenregeln mod n*]
         grid(
@@ -1260,7 +1173,6 @@ TODO: Prädikatenlogik
         [*Folgerung:* Bei Berechnungen modulo n kann man Zwischenergebnisse (alle Summen, Differenzen und Produkte) auf Werte in ${0, ..., n-1}$ reduzieren.]
       },
  
-      // Hinweis Schreibweise
       {
         [*Hinweis:*]
         linebreak()
@@ -1271,7 +1183,6 @@ TODO: Prädikatenlogik
         [ist gleichbedeutend mit $(4 + 5) mod 6 = 9 mod 6 = 3 mod 6$.]
       },
  
-      // Verknüpfungstafeln
       grid.cell(colspan: 2, {
         [*Rechnen in $ZZ_q$ systematisch:* Verknüpfungstafeln, Bsp. $ZZ_5$]
         grid(
@@ -1311,7 +1222,6 @@ TODO: Prädikatenlogik
         )
       }),
  
-      // Multiplikatives Inverses und Nullteiler
       {
         [*Definition: Multiplikatives Inverses und Nullteiler*]
         linebreak()
@@ -1322,7 +1232,6 @@ TODO: Prädikatenlogik
         [• Wenn für $a, b in ZZ_q$ gilt: $a dot b equiv 0 mod q$ und $a equiv.not 0 mod q$, $b equiv.not 0 mod q$, dann heissen a, b *Nullteiler*.]
       },
  
-      // Satz 19
       {
         [*Satz 19:*]
         linebreak()
@@ -1352,7 +1261,6 @@ TODO: Prädikatenlogik
       stroke: 0.5pt + rgb("#000000"),
       inset: 5pt,
  
-      // Restklassen q = 2 und q = 6
       grid.cell(colspan: 2, {
         [*Restklassen:*]
         grid(
@@ -1368,7 +1276,6 @@ TODO: Prädikatenlogik
         )
       }),
  
-      // Addition in Z_6
       {
         [*Addition in $ZZ_6$:*]
         grid(
@@ -1384,7 +1291,6 @@ TODO: Prädikatenlogik
         )
       },
  
-      // Multiplikation in Z_7
       {
         [*Multiplikation in $ZZ_7$:*]
         grid(
@@ -1398,7 +1304,6 @@ TODO: Prädikatenlogik
         )
       },
  
-      // Potenzen
       grid.cell(colspan: 2, {
         [*Potenzen mit Rechenregeln:*]
         grid(
@@ -1412,7 +1317,6 @@ TODO: Prädikatenlogik
         )
       }),
  
-      // Inverses in Z_5
       {
         [*Multiplikatives Inverses in $ZZ_5$:*]
         linebreak()
@@ -1425,7 +1329,6 @@ TODO: Prädikatenlogik
         [In $ZZ_5$ hat jedes Element (ausser 0) ein multiplikatives Inverses.]
       },
  
-      // Nullteiler in Z_4
       {
         [*Nullteiler in $ZZ_4$:*]
         grid(
@@ -1448,13 +1351,7 @@ TODO: Prädikatenlogik
  
 #pagebreak()
  
-// Euklidischer Algorithmus
-#block(
-  fill: rgb("#4180aa"),
-  inset: 4pt,
-  width: 100%
-)[  #text(fill: white, size: 12pt)[2.5 *Euklidischer Algorithmus zum Finden des ggT*]
-]
+== Euklidischer Algorithmus zum Finden des ggT
  
 #box(
   width: 100%,
@@ -1468,7 +1365,6 @@ TODO: Prädikatenlogik
       stroke: 0.5pt + rgb("#000000"),
       inset: 5pt,
  
-      // Euklidischer Algorithmus
       {
         [*Euklidischer Algorithmus*]
         linebreak()
@@ -1490,7 +1386,6 @@ TODO: Prädikatenlogik
         )
       },
  
-      // Erweiterter Euklidischer Algorithmus
       {
         [*Erweiterter Euklidischer Algorithmus*]
         linebreak()
@@ -1512,18 +1407,16 @@ TODO: Prädikatenlogik
         [D.h. der ggT ist eine *Linearkombination* der zwei Zahlen.]
       },
  
-      // Hinweise
       grid.cell(colspan: 2, {
-        [*Hinweise:*]
+        [*Hinweis:*]
         grid(
           columns: (auto, 1fr),
           stroke: none,
           inset: 4pt,
           align: left,
           [1.],[Üblicherweise wählt man $x_0 gt.eq y_0$. Wenn nicht: eine Iteration mehr und die Rollen von s und t sind vertauscht.],
-          [2.],[Anforderung DM1 ist die Anwendung des erweiterten Euklidischen Algorithmus gemäss Formelsammlung oder Alternative (siehe Übungsserie 6, Aufgaben 1 & 3).],
-          [3.],[Siehe auch: www.linalg.ch, Kap. 3C und Tabellenkalkulationsprogramm: https://linalg.ch/files/ggt/],
-        )
+          
+          )
       }),
     )
   }
@@ -1543,7 +1436,6 @@ TODO: Prädikatenlogik
       stroke: 0.5pt + rgb("#000000"),
       inset: 5pt,
  
-      // ggT(122, 72)
       {
         [*$op("ggT")(122, 72)$*, d.h. $a = 122, b = 72$]
         linebreak()
@@ -1567,7 +1459,6 @@ TODO: Prädikatenlogik
         [Test: $122 = 2 dot 61, quad 72 = 2 dot 2 dot 2 dot 3 dot 3$]
       },
  
-      // Rückwärts einsetzen
       {
         [*Rückwärts einsetzen* mit $y_(i+1) = r_i = x_i - q_i y_i$:]
         grid(
@@ -1586,7 +1477,6 @@ TODO: Prädikatenlogik
         [d.h. der ggT ist eine Linearkombination der zwei Zahlen.]
       },
  
-      // Erweiterter Euklid ggT(99, 79)
       grid.cell(colspan: 2, {
         [*Erweiterter Euklid: $op("ggT")(99, 79)$*]
         grid(
@@ -1648,7 +1538,6 @@ TODO: Prädikatenlogik
       stroke: 0.5pt + rgb("#000000"),
       inset: 5pt,
  
-      // Beweisidee Euklid
       {
         [*Zum Beweis des Euklidischen Algorithmus:*]
         linebreak()
@@ -1661,7 +1550,6 @@ TODO: Prädikatenlogik
         [#h(2em) $op("ggT")(a,b) = d arrow.l.r.double d = op("ggT")(b, a - q dot b), quad a, b, q in NN$]
       },
  
-      // Satz 19 über Linearkombination
       {
         [*Satz 19 als Linearkombination:*]
         grid(
@@ -1677,7 +1565,6 @@ TODO: Prädikatenlogik
         [$arrow.l.r.double$ Es gibt eine Linearkombination von m und q, so dass $n dot m + tilde(k) dot q = 1 = op("ggT")(m,q)$]
       },
  
-      // Beweis Satz 19
       grid.cell(colspan: 2, {
         [*Beweis Satz 19:* $exists n in NN : m dot n equiv 1 mod q arrow.l.r.double op("ggT")(m,q) = 1$]
         grid(
@@ -1700,15 +1587,7 @@ TODO: Prädikatenlogik
   }
 )
  
-#pagebreak()
- 
-// Anwendungen des Modulo-Rechnens
-#block(
-  fill: rgb("#4180aa"),
-  inset: 4pt,
-  width: 100%
-)[  #text(fill: white, size: 12pt)[2.6 *Anwendungen des Modulo-Rechnens*]
-]
+== Anwendungen des Modulo-Rechnens
  
 #box(
   width: 100%,
@@ -1722,7 +1601,6 @@ TODO: Prädikatenlogik
       stroke: 0.5pt + rgb("#000000"),
       inset: 5pt,
  
-      // GTIN
       {
         [*Prüfziffer GTIN / EAN*]
         linebreak()
@@ -1748,7 +1626,6 @@ TODO: Prädikatenlogik
         [#h(2em) $x_13 equiv -(x_1 + 3 x_2 + x_3 + 3 x_4 + ... + 3 x_12) mod 10$]
       },
  
-      // Fehlererkennung GTIN
       {
         [*Fehlererkennung GTIN*]
         linebreak()
@@ -1770,7 +1647,6 @@ TODO: Prädikatenlogik
         [Prüfziffer-Rechner: https://www.gs1.ch/en/barcodes-standards/check-digit-calculator]
       },
  
-      // ISBN
       grid.cell(colspan: 2, {
         [*International Standard Book Number (ISBN, veraltet)*]
         linebreak()
@@ -1821,7 +1697,6 @@ TODO: Prädikatenlogik
       stroke: 0.5pt + rgb("#000000"),
       inset: 5pt,
  
-      // Beispiel GTIN
       grid.cell(colspan: 2, {
         [*GTIN 5 901234 12345*#text(fill: rgb("#d40000"))[*7*]]
         grid(
@@ -1846,7 +1721,6 @@ TODO: Prädikatenlogik
         )
       }),
  
-      // Beispiel Verschiebung
       {
         [*Verschiebung mit $delta = 5$:*]
         grid(
@@ -1893,15 +1767,7 @@ TODO: Prädikatenlogik
   }
 )
  
-#pagebreak()
- 
-// Satz des kleinen Fermat
-#block(
-  fill: rgb("#4180aa"),
-  inset: 4pt,
-  width: 100%
-)[  #text(fill: white, size: 12pt)[2.7 *Satz des kleinen Fermat*]
-]
+== Satz des kleinen Fermat
  
 #box(
   width: 100%,
@@ -1915,7 +1781,6 @@ TODO: Prädikatenlogik
       stroke: 0.5pt + rgb("#000000"),
       inset: 5pt,
  
-      // Satz 18
       {
         [*Satz 18 (Satz des kleinen Fermat)*]
         linebreak()
@@ -1926,7 +1791,6 @@ TODO: Prädikatenlogik
         [*Hinweis:* Wenn $0 < x < p$, dann ist $op("ggT")(x,p) = 1$ und das Resultat gilt.]
       },
  
-      // Lemma
       {
         [*Lemma* (auf dem Weg zum Beweis)]
         linebreak()
@@ -1941,7 +1805,6 @@ TODO: Prädikatenlogik
         )
       },
  
-      // Binomialkoeffizienten
       grid.cell(colspan: 2, {
         [*Binomialkoeffizienten:* Die Koeffizienten im Pascal'schen Dreieck sind die *Binomialkoeffizienten*]
         grid(
@@ -1972,7 +1835,6 @@ TODO: Prädikatenlogik
       stroke: 0.5pt + rgb("#000000"),
       inset: 5pt,
  
-      // Inverses mit Fermat
       {
         [*Beispiel 1: Inverses finden*]
         linebreak()
@@ -1990,7 +1852,6 @@ TODO: Prädikatenlogik
         [*Schlussresultat:* 25 ist das multiplikative Inverse von 5 in $ZZ_31$.]
       },
  
-      // Grosse Potenzen
       {
         [*Beispiel 2: Vereinfachen von grossen Potenzen*]
         linebreak()
@@ -2010,7 +1871,6 @@ TODO: Prädikatenlogik
         )
       },
  
-      // Pascal'sches Dreieck
       grid.cell(colspan: 2, {
         [*Pascal'sches Dreieck:*]
         grid(
@@ -2043,7 +1903,6 @@ TODO: Prädikatenlogik
       stroke: 0.5pt + rgb("#000000"),
       inset: 5pt,
  
-      // Beweis Lemma
       {
         [*"Beweis" Lemma:*]
         linebreak()
@@ -2063,7 +1922,6 @@ TODO: Prädikatenlogik
         )
       },
  
-      // Beweis kleiner Fermat
       {
         [*Beweis kleiner Fermat:*]
         linebreak()
@@ -2087,13 +1945,7 @@ TODO: Prädikatenlogik
  
 #pagebreak()
  
-// Satz von Euler
-#block(
-  fill: rgb("#4180aa"),
-  inset: 4pt,
-  width: 100%
-)[  #text(fill: white, size: 12pt)[2.8 *Satz von Euler*]
-]
+== Satz von Euler
  
 #box(
   width: 100%,
@@ -2107,7 +1959,6 @@ TODO: Prädikatenlogik
       stroke: 0.5pt + rgb("#000000"),
       inset: 5pt,
  
-      // Eulersche phi-Funktion
       {
         [*Definition 35: Eulersche $phi$-Funktion* (auch *Totient* genannt)]
         grid(
@@ -2125,7 +1976,6 @@ TODO: Prädikatenlogik
         )
       },
  
-      // Satz von Euler
       {
         [*Satz von Euler*]
         linebreak()
@@ -2141,7 +1991,6 @@ TODO: Prädikatenlogik
         [denn p Primzahl $arrow.r.double^((1)) phi(p) = p - 1$]
       },
  
-      // Eigenschaften
       grid.cell(colspan: 2, {
         [*Eigenschaften*]
         grid(
@@ -2156,7 +2005,6 @@ TODO: Prädikatenlogik
         [*Hinweis:* Die Formeln (1), (2), (3) erlauben das Berechnen von $phi(n)$, wenn die Primfaktorzerlegung von n bekannt ist.]
       }),
  
-      // Illustration
       grid.cell(colspan: 2, {
         [*Illustration zu (3):*]
         grid(
@@ -2214,7 +2062,6 @@ TODO: Prädikatenlogik
         [Test: $ZZ^*_24 = {1, 5, 7, 11, 13, 17, 19, 23}$ #h(1em) ✓]
       },
  
-      // phi(p^n) mit p = 3, n = 4
       {
         [*Illustration mit $p = 3, n = 4$:*]
         linebreak()
@@ -2225,7 +2072,6 @@ TODO: Prädikatenlogik
         [$phi(81) = 3^4 - 3^3 = 81 - 27 = 54$]
       },
  
-      // Satz von Euler überprüfen
       {
         [*Satz von Euler überprüfen:*]
         linebreak()
@@ -2241,13 +2087,7 @@ TODO: Prädikatenlogik
  
 #pagebreak()
  
-// RSA-Verschlüsselung
-#block(
-  fill: rgb("#4180aa"),
-  inset: 4pt,
-  width: 100%
-)[  #text(fill: white, size: 12pt)[2.9 *RSA-Verschlüsselung* (Rivest, Shamir, Adleman)]
-]
+== RSA-Verschlüsselung (Rivest, Shamir, Adleman)
  
 #box(
   width: 100%,
@@ -2261,7 +2101,6 @@ TODO: Prädikatenlogik
       stroke: 0.5pt + rgb("#000000"),
       inset: 5pt,
  
-      // Funktionsweise
       {
         [*Funktionsweise*]
         grid(
@@ -2282,9 +2121,8 @@ TODO: Prädikatenlogik
         )
       },
  
-      // Hinweise RSA
       {
-        [*Hinweise:*]
+        [*Hinweis:*]
         linebreak()
         [• In der Praxis sind p, q sehr gross und die Bedingung $op("ggT")(c_i, n) = 1$ ist erfüllt.]
         linebreak()
@@ -2308,7 +2146,6 @@ TODO: Prädikatenlogik
       stroke: 0.5pt + rgb("#000000"),
       inset: 5pt,
  
-      // Schlüssel erzeugen
       {
         [*Schlüssel erzeugen:*]
         grid(
@@ -2326,7 +2163,6 @@ TODO: Prädikatenlogik
         )
       },
  
-      // Ver- und Entschlüsseln
       {
         [*Ver- und Entschlüsseln:* $G hat(=) 7, M hat(=) 13$]
         grid(
@@ -2358,7 +2194,6 @@ TODO: Prädikatenlogik
       stroke: 0.5pt + rgb("#000000"),
       inset: 5pt,
  
-      // Weshalb ist e_i = c_i
       {
         [*Weshalb ist $e_i = c_i mod n$?*]
         grid(
@@ -2379,21 +2214,9 @@ TODO: Prädikatenlogik
  
 #pagebreak()
  
-// Lineare Algebra
-#block(
-  fill: rgb("#4180aa"),
-  inset: 4pt,
-  width: 100%
-)[  #text(fill: white, size: 12pt)[3. *Lineare Algebra*]
-]
+= Lineare Algebra
  
-// Lineare Gleichungssysteme
-#block(
-  fill: rgb("#4180aa"),
-  inset: 4pt,
-  width: 100%
-)[  #text(fill: white, size: 12pt)[3.1 *Lineare Gleichungssysteme (LGS)*]
-]
+== Lineare Gleichungssysteme (LGS)
  
 #box(
   width: 100%,
@@ -2407,7 +2230,6 @@ TODO: Prädikatenlogik
       stroke: 0.5pt + rgb("#000000"),
       inset: 5pt,
  
-      // Begriffe LGS
       {
         [*Begriffe*]
         grid(
@@ -2421,7 +2243,6 @@ TODO: Prädikatenlogik
         )
       },
  
-      // Lösbarkeit
       {
         [*Lösbarkeit* (nach dem Gauss-Verfahren, Stufenform)]
         linebreak()
@@ -2437,7 +2258,6 @@ TODO: Prädikatenlogik
         )
       },
  
-      // Erweiterte Koeffizientenmatrix
       grid.cell(colspan: 2, {
         [*Erweiterte Koeffizientenmatrix*]
         grid(
@@ -2477,7 +2297,6 @@ TODO: Prädikatenlogik
       stroke: 0.5pt + rgb("#000000"),
       inset: 5pt,
  
-      // Erweiterte Koeffizientenmatrix
       {
         [*Erweiterte Koeffizientenmatrix*]
         grid(
@@ -2501,7 +2320,6 @@ TODO: Prädikatenlogik
         )$
       },
  
-      // Gauss-Verfahren mit Gleichungen
       {
         [*Gauss-Verfahren mit Gleichungen*]
         grid(
@@ -2523,7 +2341,6 @@ TODO: Prädikatenlogik
         [Rückwärtssubstitution von unten nach oben: $arrow(x) = vec(x_1, x_2, x_3) = vec(-3, -2, -1)$]
       },
  
-      // Gauss-Tableau
       grid.cell(colspan: 2, {
         [*Gauss-Tableau* (gleiches LGS)]
         grid(
@@ -2576,13 +2393,7 @@ TODO: Prädikatenlogik
  
 #pagebreak()
  
-// Vektoren
-#block(
-  fill: rgb("#4180aa"),
-  inset: 4pt,
-  width: 100%
-)[  #text(fill: white, size: 12pt)[3.2 *Vektoren*]
-]
+== Vektoren
  
 #box(
   width: 100%,
@@ -2596,7 +2407,6 @@ TODO: Prädikatenlogik
       stroke: 0.5pt + rgb("#000000"),
       inset: 5pt,
  
-      // Begriffe Vektoren
       {
         [*Begriffe*]
         grid(
@@ -2612,7 +2422,6 @@ TODO: Prädikatenlogik
         )
       },
  
-      // Vektorrechnen
       {
         [*Vektorrechnen*]
         grid(
@@ -2626,7 +2435,6 @@ TODO: Prädikatenlogik
         )
       },
  
-      // Skalarprodukt
       {
         [*Skalarprodukt*]
         grid(
@@ -2644,7 +2452,6 @@ TODO: Prädikatenlogik
         [Falls die Vektoren senkrecht zueinander stehen, ist das Skalarprodukt gleich 0.]
       },
  
-      // Kreuzprodukt
       {
         [*Kreuzprodukt* (nur in $RR^3$, Ergebnis = Vektor)]
         linebreak()
@@ -2661,7 +2468,6 @@ TODO: Prädikatenlogik
         )
       },
  
-      // Geometrische Eigenschaften Kreuzprodukt
       {
         [*Geometrische Eigenschaften Kreuzprodukt*]
         linebreak()
@@ -2672,7 +2478,6 @@ TODO: Prädikatenlogik
         [• $|arrow(a) times arrow(b)|$ = Flächeninhalt des von $arrow(a)$ und $arrow(b)$ aufgespannten Parallelogramms $= |arrow(a)| dot |arrow(b)| dot sin(phi)$]
       },
  
-      // Spatprodukt
       {
         [*Spatprodukt (Volumen eines Spats)*]
         grid(
@@ -2686,7 +2491,6 @@ TODO: Prädikatenlogik
         )
       },
  
-      // Lineare Abhängigkeit
       grid.cell(colspan: 2, {
         [*Lineare Abhängigkeiten*]
         linebreak()
@@ -2742,7 +2546,6 @@ TODO: Prädikatenlogik
       stroke: 0.5pt + rgb("#000000"),
       inset: 5pt,
  
-      // Richtungsvektor und Betrag
       {
         [*Richtungsvektor und Betrag*]
         linebreak()
@@ -2752,7 +2555,6 @@ TODO: Prädikatenlogik
         [$arrow(a) = vec(2, -3, 5) quad arrow.r.double quad |arrow(a)| = sqrt(2^2 + (-3)^2 + 5^2) = sqrt(38)$]
       },
  
-      // Vektorrechnen
       {
         [*Vektorrechnen*]
         linebreak()
@@ -2762,10 +2564,10 @@ TODO: Prädikatenlogik
         [Skalar: $3 dot vec(1, 2, 3) = vec(3 dot 1, 3 dot 2, 3 dot 3) = vec(3, 6, 9)$]
       },
  
-      // Diagramm Addition
       {
         [*Addition grafisch:* $arrow(a) = vec(1, 2), arrow(b) = vec(2, 1), arrow(c) = arrow(a) + arrow(b) = vec(3, 3)$]
         lq.diagram(
+          fill: rgb("#FFFFFF"),
           width: 100%,
           height: 4cm,
           legend: (position: left + top),
@@ -2777,13 +2579,13 @@ TODO: Prädikatenlogik
         )
       },
  
-      // Diagramm lineare Abhängigkeit
       {
         [*Linear unabhängig / abhängig grafisch*]
         grid(
           columns: (1fr, 1fr),
           column-gutter: 6pt,
           lq.diagram(
+            fill: rgb("#FFFFFF"),
             width: 100%,
             height: 3.5cm,
             title: [unabhängig],
@@ -2792,6 +2594,7 @@ TODO: Prädikatenlogik
             lq.plot((0, 2), (0, 1), mark: none, label: $vec(2, 1)$),
           ),
           lq.diagram(
+            fill: rgb("#FFFFFF"),
             width: 100%,
             height: 3.5cm,
             title: [abhängig],
@@ -2802,7 +2605,6 @@ TODO: Prädikatenlogik
         )
       },
  
-      // Skalarprodukt
       {
         set par(leading: 1em)
         [*Skalarprodukt*]
@@ -2816,7 +2618,6 @@ TODO: Prädikatenlogik
         $vec(1, 2) dot vec(2, -1) = 1 dot 2 + 2 dot (-1) = 0 quad arrow.double quad "orthogonal"$
       },
  
-      // Kreuzprodukt
       {
         [*Kreuzprodukt*]
         linebreak()
@@ -2829,14 +2630,7 @@ TODO: Prädikatenlogik
 )
  
 #pagebreak()
- 
-// Vektorräume und lineare Abbildungen
-#block(
-  fill: rgb("#4180aa"),
-  inset: 4pt,
-  width: 100%
-)[  #text(fill: white, size: 12pt)[3.3 *Vektorräume und lineare Abbildungen*]
-]
+== Vektorräume und lineare Abbildungen
  
 #box(
   width: 100%,
@@ -2850,7 +2644,6 @@ TODO: Prädikatenlogik
       stroke: 0.5pt + rgb("#000000"),
       inset: 5pt,
  
-      // Vektorraum
       {
         [*Vektorraum*]
         linebreak()
@@ -2879,7 +2672,6 @@ TODO: Prädikatenlogik
         )
       },
  
-      // Untervektorraum und Kern
       {
         [*Untervektorraum*]
         linebreak()
@@ -2895,7 +2687,6 @@ TODO: Prädikatenlogik
         [ist ein Untervektorraum von $RR^n$.]
       },
  
-      // Lineare Abbildung
       grid.cell(colspan: 2, {
         [*Lineare Abbildung*]
         linebreak()
@@ -2945,10 +2736,10 @@ TODO: Prädikatenlogik
         )
       },
  
-      // Abbildung grafisch
       lq.diagram(
         width: 100%,
         height: 4cm,
+        fill: rgb("#FFFFFF"),
         legend: (position: left + top),
         lq.plot((0, 1), (0, 2), mark: none, label: $arrow(a)$),
         lq.plot((0, 3), (0, 2), mark: none, label: $arrow(b)$),
@@ -2961,13 +2752,7 @@ TODO: Prädikatenlogik
  
 #pagebreak()
  
-// Matrizen
-#block(
-  fill: rgb("#4180aa"),
-  inset: 4pt,
-  width: 100%
-)[  #text(fill: white, size: 12pt)[3.4 *Matrizen*]
-]
+== Matrizen
  
 #box(
   width: 100%,
@@ -2981,7 +2766,6 @@ TODO: Prädikatenlogik
       stroke: 0.5pt + rgb("#000000"),
       inset: 5pt,
  
-      // Definition Matrix
       {
         [*Definition*]
         linebreak()
@@ -2998,7 +2782,6 @@ TODO: Prädikatenlogik
         ) in RR^(2 times 4)$]
       },
  
-      // Matrizen als Vektoren
       {
         [*Matrizen als Vektoren interpretieren*]
         linebreak()
@@ -3014,7 +2797,6 @@ TODO: Prädikatenlogik
         [$RR^n$ interpretiere als $cases(RR^(n times 1) -> vec(a_1, dots.v, a_n) "Spaltenvektor", RR^(1 times n) -> mat(a_1, dots, a_n) "Zeilenvektor")$]
       },
  
-      // Zeilen- und Spaltenvektoren
       grid.cell(colspan: 2, {
         [*Zeilen- und Spaltenvektoren*]
         grid(
@@ -3027,7 +2809,6 @@ TODO: Prädikatenlogik
         )
       }),
  
-      // Matrixtypen
       grid.cell(colspan: 2, {
         [*Matrixtypen und Begriffe*]
         grid(
@@ -3050,7 +2831,6 @@ TODO: Prädikatenlogik
         )
       }),
  
-      // Transponieren
       {
         [*Transponieren*]
         linebreak()
@@ -3059,7 +2839,6 @@ TODO: Prädikatenlogik
         [$A = (a_(i j)), A^T = (a_(j i))$: Rolle von Zeile und Spalte vertauscht.]
       },
  
-      // Rechenregeln Matrizen
       {
         [*Rechenregeln*]
         grid(
@@ -3081,7 +2860,8 @@ TODO: Prädikatenlogik
   }
 )
  
-// Matrixmultiplikation
+== Matrixmultiplikation
+ 
 #box(
   width: 100%,
   fill: rgb("#6bae5b91"),
@@ -3094,9 +2874,8 @@ TODO: Prädikatenlogik
       stroke: 0.5pt + rgb("#000000"),
       inset: 5pt,
  
-      // Matrixmultiplikation
       {
-        [*3.5 Matrixmultiplikation*]
+        [*Matrixmultiplikation*]
         grid(
           columns: (auto,auto,auto),
           inset: 5pt,
@@ -3112,7 +2891,6 @@ TODO: Prädikatenlogik
         )
       },
  
-      // Transponieren Beispiel
       {
         [*Beispiel Transponieren*]
         linebreak()
@@ -3121,7 +2899,6 @@ TODO: Prädikatenlogik
         $vec(1, 4, 5)^T = mat(1, 4, 5)$
       },
  
-      // Matrix mal Vektor
       grid.cell(colspan: 2, {
         [*Matrix mal Vektor*]
         grid(
@@ -3148,7 +2925,6 @@ TODO: Prädikatenlogik
         )
       }),
  
-      // Matrix mal Matrix
       grid.cell(colspan: 2, {
         [*Matrix mal Matrix*]
         grid(
@@ -3184,7 +2960,6 @@ TODO: Prädikatenlogik
         )
       }),
  
-      // Dyadisches Produkt
       grid.cell(colspan: 2, {
         [*Dyadisches Produkt*]
         grid(
@@ -3259,13 +3034,7 @@ TODO: Prädikatenlogik
  
 #pagebreak()
  
-// Inverse Matrix
-#block(
-  fill: rgb("#4180aa"),
-  inset: 4pt,
-  width: 100%
-)[  #text(fill: white, size: 12pt)[3.6 *Matrizen invertieren*]
-]
+== Matrizen invertieren
  
 #box(
   width: 100%,
@@ -3279,7 +3048,6 @@ TODO: Prädikatenlogik
       stroke: 0.5pt + rgb("#000000"),
       inset: 5pt,
  
-      // Vorgehen Inverse
       [*Vorgehen:* Die Matrix A und die Einheitsmatrix E nebeneinander schreiben $(A | E)$ und mit dem Gauss-Verfahren umformen, bis links E steht. Rechts steht dann $A^(-1)$: #h(1em) $(A | E) -> (E | A^(-1))$],
     )
   }
@@ -3319,13 +3087,7 @@ TODO: Prädikatenlogik
   }
 )
  
-// Determinante
-#block(
-  fill: rgb("#4180aa"),
-  inset: 4pt,
-  width: 100%
-)[  #text(fill: white, size: 12pt)[3.7 *Determinante*]
-]
+== Determinante
  
 #box(
   width: 100%,
@@ -3339,7 +3101,6 @@ TODO: Prädikatenlogik
       stroke: 0.5pt + rgb("#000000"),
       inset: 5pt,
  
-      // Berechnung
       grid.cell(colspan: 2, {
         [*Berechnung:* Die Determinante einer quadratischen Matrix ist eine reelle Zahl, $det : cases(RR^(n times n) &-> RR, M &|-> det(M))$]
         grid(
@@ -3353,7 +3114,6 @@ TODO: Prädikatenlogik
         )
       }),
  
-      // Definition über Eigenschaften
       {
         [*Definition über Eigenschaften:*]
         grid(
@@ -3367,7 +3127,6 @@ TODO: Prädikatenlogik
         )
       },
  
-      // Weitere Eigenschaften
       {
         [*Weitere Eigenschaften:*]
         grid(
@@ -3382,7 +3141,6 @@ TODO: Prädikatenlogik
         )
       },
  
-      // Cramersche Regel
       {
         [*Cramersche Regel* ($2 times 2$)]
         linebreak()
@@ -3397,7 +3155,6 @@ TODO: Prädikatenlogik
         )
       },
  
-      // Geometrische Bedeutung
       {
         [*Geometrische Bedeutung*]
         linebreak()
@@ -3425,7 +3182,6 @@ TODO: Prädikatenlogik
       stroke: 0.5pt + rgb("#000000"),
       inset: 5pt,
  
-      // Laplace-Entwicklung
       {
         [*Laplace-Entwicklung* nach der 2. Spalte]
         grid(
@@ -3442,7 +3198,6 @@ TODO: Prädikatenlogik
         [$mat(0, #text(fill: rgb("#d40000"))[2], 1; 1, 0, 1; 3, 4, 2) -> -2 det mat(1, 1; 3, 2)$]
       },
  
-      // Eigenschaften anwenden
       {
         [*Eigenschaften anwenden*]
         grid(
@@ -3456,7 +3211,6 @@ TODO: Prädikatenlogik
         )
       },
  
-      // det = 0
       {
         [*$det = 0$:* $M = mat(1, -2; -2, 4), det(M) = 4 - 4 = 0$]
         grid(
@@ -3470,7 +3224,6 @@ TODO: Prädikatenlogik
         [$arrow.r.double arrow(c)$ ist linear abhängig zu $arrow(d)$ ($arrow(d) = 4 arrow(c)$).]
       },
  
-      // Fläche skalieren
       {
         [*Fläche skalieren:* $det mat(2, 0; 0, 2) = 4$, d.h. die Fläche wird vervierfacht.]
         grid(
@@ -3489,13 +3242,7 @@ TODO: Prädikatenlogik
  
 #pagebreak()
  
-// Eigenwerte
-#block(
-  fill: rgb("#4180aa"),
-  inset: 4pt,
-  width: 100%
-)[  #text(fill: white, size: 12pt)[3.8 *Eigenwerte und Eigenvektoren*]
-]
+== Eigenwerte und Eigenvektoren
  
 #box(
   width: 100%,
@@ -3509,7 +3256,6 @@ TODO: Prädikatenlogik
       stroke: 0.5pt + rgb("#000000"),
       inset: 5pt,
  
-      // Definition Eigenwert
       {
         [*Definition*]
         linebreak()
@@ -3527,7 +3273,6 @@ TODO: Prädikatenlogik
         [Wenn $lambda$ gegeben ist, ist das ein homogenes LGS in $arrow(v)$. Davon suchen wir nicht-triviale Lösungen ($arrow(v) eq.not arrow(0)$).]
       },
  
-      // Charakteristisches Polynom
       {
         [*Charakteristisches Polynom*]
         linebreak()
@@ -3543,7 +3288,6 @@ TODO: Prädikatenlogik
         [$det(A - lambda bb(1))$ ist ein Polynom vom Grad n (*charakteristisches Polynom*). Die Eigenwerte sind die Nullstellen des charakteristischen Polynoms.]
       },
  
-      // Alternative für 2x2
       {
         [*Alternative Berechnung für $2 times 2$*]
         grid(
@@ -3557,7 +3301,6 @@ TODO: Prädikatenlogik
         )
       },
  
-      // Diagonalisierbar
       {
         [*Diagonalisierbar*]
         linebreak()
@@ -3568,7 +3311,6 @@ TODO: Prädikatenlogik
         [Dann sind die Spalten von X linear unabhängige Eigenvektoren, also eine Basis von $RR^n$ aus Eigenvektoren von A. Das Umgekehrte gilt auch, das erlaubt uns X zu konstruieren.]
       },
  
-      // Herleitung Diagonalisierbar
       grid.cell(colspan: 2, {
         [*Herleitung:*]
         grid(
@@ -3601,7 +3343,6 @@ TODO: Prädikatenlogik
       stroke: 0.5pt + rgb("#000000"),
       inset: 5pt,
  
-      // Eigenvektoren erkennen
       {
         [*Eigenvektoren erkennen*]
         linebreak()
@@ -3610,7 +3351,6 @@ TODO: Prädikatenlogik
         [$mat(1, 1; -2, 4) vec(1, 1) = vec(2, 2) = 2 vec(1, 1)$ #h(1em) $arrow.r.double$ Eigenwert 2]
       },
  
-      // Charakteristisches Polynom berechnen
       {
         [*Charakteristisches Polynom*]
         grid(
@@ -3627,7 +3367,6 @@ TODO: Prädikatenlogik
         [Alternative: $m = 5/2, p = 6 arrow.r.double lambda = 5/2 plus.minus sqrt(25/4 - 6) = 5/2 plus.minus 1/2$ ✓]
       },
  
-      // Eigenwert 2
       {
         [*Eigenwert $lambda = 2$*]
         linebreak()
@@ -3646,7 +3385,6 @@ TODO: Prädikatenlogik
         [Für alle $mu eq.not 0$ ist $arrow(v)$ ein Eigenvektor zum Eigenwert $lambda = 2$.]
       },
  
-      // Eigenwert 3
       {
         [*Eigenwert $lambda = 3$*]
         linebreak()
@@ -3668,26 +3406,14 @@ TODO: Prädikatenlogik
   }
 )
  
-== TODO Vorlesung 25.11.
+#heading(level: 2, numbering: none, outlined: false)[TODO Vorlesung 25.11.]
 Vektorerzeugung
  
 #pagebreak()
  
-// Analytische Geometrie
-#block(
-  fill: rgb("#4180aa"),
-  inset: 4pt,
-  width: 100%
-)[  #text(fill: white, size: 12pt)[4. *Analytische Geometrie*]
-]
+= Analytische Geometrie
  
-// Geraden
-#block(
-  fill: rgb("#4180aa"),
-  inset: 4pt,
-  width: 100%
-)[  #text(fill: white, size: 12pt)[4.1 *Geraden*]
-]
+== Geraden
  
 #box(
   width: 100%,
@@ -3701,7 +3427,6 @@ Vektorerzeugung
       stroke: 0.5pt + rgb("#000000"),
       inset: 5pt,
  
-      // Parameterform Gerade
       {
         [*Parameterform (Punktrichtungsform)*]
         linebreak()
@@ -3710,7 +3435,6 @@ Vektorerzeugung
         [Aus Koordinatenform: Der Richtungsvektor steht senkrecht zum Normalenvektor: $arrow(n) = vec(a, b) arrow.r.double arrow(r) = vec(-b, a)$]
       },
  
-      // Koordinatenform Gerade
       {
         [*Koordinatenform*]
         linebreak()
@@ -3719,7 +3443,6 @@ Vektorerzeugung
         [Aus Parameterform: x und y einzeln aufschreiben, nach t auflösen und einsetzen.]
       },
  
-      // Normalenform Gerade
       {
         [*Normalenform*]
         linebreak()
@@ -3728,7 +3451,6 @@ Vektorerzeugung
         [Aus Koordinatenform: $a x + b y + c = 0 arrow.r.double arrow(n) = vec(a, b)$ ($arrow(p)$ bleibt gleich)]
       },
  
-      // Hessesche Normalform Gerade
       {
         [*Hessesche Normalform*]
         linebreak()
@@ -3737,7 +3459,6 @@ Vektorerzeugung
         [$b_0$ = Abstand der Geraden g vom Ursprung.]
       },
  
-      // Abstand Gerade
       grid.cell(colspan: 2, {
         [*Abstand berechnen*]
         linebreak()
@@ -3790,6 +3511,7 @@ Vektorerzeugung
  
       // Gerade grafisch
       lq.diagram(
+        fill: rgb("#FFFFFF"),
         width: 100%,
         height: 6cm,
         legend: (position: right + top),
@@ -3804,13 +3526,7 @@ Vektorerzeugung
   }
 )
  
-// Ebenen
-#block(
-  fill: rgb("#4180aa"),
-  inset: 4pt,
-  width: 100%
-)[  #text(fill: white, size: 12pt)[4.2 *Ebenen*]
-]
+== Ebenen
  
 #box(
   width: 100%,
@@ -3824,14 +3540,12 @@ Vektorerzeugung
       stroke: 0.5pt + rgb("#000000"),
       inset: 5pt,
  
-      // Parameterform Ebene
       {
         [*Parameterform*]
         linebreak()
         [$E : underbrace(arrow(x), vec(x, y, z)) = underbrace(arrow(p), "Stützvektor") + s dot underbrace(arrow(A B), "Spannvektor") + t dot underbrace(arrow(A C), "Spannvektor"), quad s, t in RR$]
       },
  
-      // Normalenform Ebene
       {
         [*Normalenform*]
         linebreak()
@@ -3840,7 +3554,6 @@ Vektorerzeugung
         [Aus Parameterform ($arrow(p)$ bleibt gleich): $arrow(n) = arrow(A B) times arrow(A C)$]
       },
  
-      // Koordinatenform Ebene
       {
         [*Koordinatenform*]
         linebreak()
@@ -3849,7 +3562,6 @@ Vektorerzeugung
         [Aus Normalenform: ausmultiplizieren.]
       },
  
-      // Vereinfachte Normalenform Ebene
       {
         [*Vereinfachte Normalenform*]
         linebreak()
@@ -3858,7 +3570,6 @@ Vektorerzeugung
         [Aus Koordinatenform: $arrow(n) = vec(a, b, c)$, $b = -d$]
       },
  
-      // Hessesche Normalform Ebene
       {
         [*Hessesche Normalform*]
         linebreak()
@@ -3867,7 +3578,6 @@ Vektorerzeugung
         [$b_0$ = Abstand der Ebene vom Ursprung.]
       },
  
-      // Abstand Ebene
       {
         [*Abstand berechnen*]
         linebreak()
@@ -3908,7 +3618,6 @@ Vektorerzeugung
         )
       }),
  
-      // Umwandlungen
       {
         [*Umwandlungen:*]
         linebreak()
@@ -3921,7 +3630,6 @@ Vektorerzeugung
         [$arrow(n)_0 = 1/sqrt(69) vec(4, -7, 2), quad b_0 = -3/sqrt(69)$]
       },
  
-      // Abstand Punkt Ebene
       {
         [*Abstand von $P(2, 8, 2)$ zur Ebene $E : 2 x - y + 4 z = 1$*]
         grid(
